@@ -25,11 +25,6 @@ export default function GameOfLife() {
           gridTemplateColumns: `repeat(${numCols}, 20px)`,
           display: "grid",
         }}
-        onClick={() => {
-          const alteredGrid = grid.map((row) => [...row]);
-          alteredGrid[10][10] = grid[10][10] ? 0 : 1;
-          setGrid(alteredGrid);
-        }}
       >
         {grid.map((rows, i) =>
           rows.map((col, j) => (
@@ -38,6 +33,11 @@ export default function GameOfLife() {
               className={`w-5 h-5 border border-gray-700 ${
                 grid[i][j] ? "bg-green-400" : "bg-gray-800"
               }`}
+              onClick={() => {
+                const alteredGrid = grid.map((row) => [...row]);
+                alteredGrid[i][j] = grid[i][j] ? 0 : 1;
+                setGrid(alteredGrid);
+              }}
             />
           ))
         )}
