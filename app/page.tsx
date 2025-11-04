@@ -5,7 +5,16 @@ import { useState, useCallback, useRef } from "react";
 const numRows = 25;
 const numCols = 25;
 
+function initialiseGrid() {
+  const rows = [];
+  for (let i = 0; i < numRows; i++) {
+    rows.push(Array.from(Array(numCols), () => 0));
+  }
+  return rows;
+}
+
 export default function GameOfLife() {
+  const [grid, setGrid] = useState(() => initialiseGrid());
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-gray-900 text-white">
       <h1 className="text-3xl font-bold">Conway’s Game of Life</h1>
@@ -13,13 +22,20 @@ export default function GameOfLife() {
       <div
         className="grid"
         style={{
-          display: "grid",
           gridTemplateColumns: `repeat(${numCols}, 20px)`,
+          display: "grid",
         }}
       >
-        <div
-          className={`w-5 h-5 border border-gray-700 bg-gray-800`}
-        />
+        {grid.map((rows, i) =>
+          rows.map((col, j) => (
+            <div
+              key={`${i}-${j}`}
+              className={`w-5 h-5 border border-gray-700 ${
+                grid[i][j] ? "bg-green-400" : "bg-gray-800"
+              }`}
+            />
+          ))
+        )}
       </div>
     </main>
   );
