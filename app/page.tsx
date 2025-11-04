@@ -69,7 +69,7 @@ export default function GameOfLife() {
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-gray-900 text-white">
-      <h1 className="text-3xl font-bold">Conway’s Game of Life</h1>
+      <h1 className="text-3xl font-bold mb-10">Conway’s Game of Life</h1>
       {/* The Grid */}
       <div
         className="grid"
@@ -104,30 +104,32 @@ export default function GameOfLife() {
         )}
       </div>
 
-    <div className="flex justify-between items-center w-full max-w-md mt-6 px-4">
-      <label htmlFor="speed" className="mb-1 text-sm text-gray-300">
-        Speed
-      </label>
-      <select
-        className="p-2 bg-gray-800 rounded"
-        value={speed}
-        onChange={(e) => setSpeed(Number(e.target.value))}
-      >
-        <option value={1000}>Slow</option>
-        <option value={500}>Medium</option>
-        <option value={200}>Fast</option>
-        <option value={50}>Very Fast</option>
-      </select>
-      <button
-        className="px-4 py-2 bg-blue-500 rounded hover:bg-blue-600"
-        onClick={() => setRunning((r) => !r)}
-      >
-        {running ? "Stop" : "Start"}
-      </button>
+    <div className="flex w-full max-w-md mt-6 px-4">
+      <div className="basis-128">
+        <label htmlFor="speed" className="mb-1 mr-4 text-sm text-gray-300">
+          Speed
+        </label>
+        <select
+          className="p-2 bg-gray-800 rounded"
+          value={speed}
+          onChange={(e) => setSpeed(Number(e.target.value))}
+        >
+          <option value={1000}>Slow</option>
+          <option value={500}>Medium</option>
+          <option value={200}>Fast</option>
+          <option value={50}>Very Fast</option>
+        </select>
+      </div>
 
       <div className="flex items-center gap-2">
         <button
-          className="px-4 py-2 bg-red-500 rounded hover:bg-blue-600"
+          className="px-4 py-2 bg-blue-500 basis-64 rounded hover:bg-blue-600"
+          onClick={() => setRunning((r) => !r)}
+        >
+          {running ? "Stop" : "Start"}
+        </button>
+        <button
+          className="px-4 py-2 bg-red-500 basis-64 rounded hover:bg-blue-600"
           onClick={() => {
             setGrid(initialiseGrid());
           }}
