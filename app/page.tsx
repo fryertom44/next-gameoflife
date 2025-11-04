@@ -19,10 +19,31 @@ export default function GameOfLife() {
   const runningRef = useRef(running);
   runningRef.current = running;
 
- const runSimulation = useCallback(() => {
+  //* Define neighbor positions (0 = this one, 1 = next one, -1 = previous one)*//*
+  const positions = [[0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [1, 0], [-1, 0]];
+
+  const runSimulation = useCallback(() => {
     if (!runningRef.current) return;
 
-    setGrid(initialiseGrid());
+    setGrid((g) => {
+      return g.map((row, i) =>
+        row.map((cell, j) => {
+          let neighbors = 0;
+          positions.forEach(([x, y]) => {
+            const newI = i + x;
+            const newJ = j + y;
+            if (newI >= 0 && newI < numRows && newJ >= 0 && newJ < numCols) {
+              neighbors += g[newI][newJ];
+            }
+          });
+
+          if (cell === 1 && (neighbors < 2 || neighbors > 3)) return 0; //cell dies
+          if (cell === 0 && neighbors === 3) return 1; // cell becomes alive
+          return cell; // cell stays the same
+        }
+      ));
+    });
+
     setTimeout(runSimulation, 200);
   }, []);
 
