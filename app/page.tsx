@@ -15,6 +15,17 @@ function initialiseGrid() {
 
 export default function GameOfLife() {
   const [grid, setGrid] = useState(() => initialiseGrid());
+  const [running, setRunning] = useState(false);
+  const runningRef = useRef(running);
+  runningRef.current = running;
+
+ const runSimulation = useCallback(() => {
+    if (!runningRef.current) return;
+
+    setGrid(initialiseGrid());
+    setTimeout(runSimulation, 200);
+  }, []);
+
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-gray-900 text-white">
       <h1 className="text-3xl font-bold">Conway’s Game of Life</h1>
@@ -42,6 +53,19 @@ export default function GameOfLife() {
           ))
         )}
       </div>
+
+      <button
+        className="px-4 py-2 bg-blue-500 rounded hover:bg-blue-600"
+        onClick={() => {
+          setRunning(!running);
+          if (!running) {
+            runningRef.current = true;
+            runSimulation();
+          }
+        }}
+      >
+        {running ? "Stop" : "Start"}
+      </button>
     </main>
   );
 }
