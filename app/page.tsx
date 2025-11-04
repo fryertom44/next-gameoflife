@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useCallback, useRef } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 
 const numRows = 25;
 const numCols = 25;
@@ -16,13 +16,15 @@ function initialiseGrid() {
 export default function GameOfLife() {
   const [grid, setGrid] = useState(() => initialiseGrid());
   const [running, setRunning] = useState(false);
+  const [speed, setSpeed] = useState(200);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const runningRef = useRef(running);
   runningRef.current = running;
 
   //* Define neighbor positions (0 = this one, 1 = next one, -1 = previous one)*//*
   const positions = [[0, 1], [0, -1], [1, -1], [-1, 1], [1, 1], [-1, -1], [1, 0], [-1, 0]];
 
-  const runSimulation = useCallback(() => {
+  const runStep = useCallback(() => {
     if (!runningRef.current) return;
 
     setGrid((g) => {
@@ -43,9 +45,26 @@ export default function GameOfLife() {
         }
       ));
     });
-
-    setTimeout(runSimulation, 200);
   }, []);
+
+  useEffect(() => {
+  if (running) {
+    // Start the interval
+    intervalRef.current = setInterval(runStep, speed);
+  } else if (intervalRef.current) {
+    // Clear it when paused or stopped
+    clearInterval(intervalRef.current);
+    intervalRef.current = null;
+  }
+
+  // Cleanup if speed changes or component unmounts
+  return () => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+  };
+}, [running, speed, runStep]);
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-gray-900 text-white">
