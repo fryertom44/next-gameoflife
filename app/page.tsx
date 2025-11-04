@@ -87,6 +87,15 @@ export default function GameOfLife() {
       >
         {running ? "Stop" : "Start"}
       </button>
+
+      <button
+        className="px-4 py-2 bg-red-500 rounded hover:bg-blue-600"
+        onClick={() => {
+          setGrid(initialiseGrid());
+        }}
+      >
+        {"Clear"}
+      </button>
     </main>
   );
 }
